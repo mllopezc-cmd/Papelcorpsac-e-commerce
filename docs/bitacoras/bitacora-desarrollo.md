@@ -6,13 +6,13 @@
 
 ## 1. Propósito y método
 
-Este documento sintetiza los hitos de Papelcorpsac desde su preparación hasta su documentación académica. Las fechas y los resultados se basan en el historial registrado en [`PROJECT.md`](../PROJECT.md) y [`TASKS.md`](../TASKS.md), complementado con los resultados de Git, GitHub Actions y Vercel mostrados por el desarrollador.
+Este documento sintetiza los hitos de Papelcorpsac desde su preparación hasta su documentación académica. Las actividades y los resultados se basan en el historial registrado en [`PROJECT.md`](../PROJECT.md) y [`TASKS.md`](../TASKS.md), complementado con los resultados de Git, GitHub Actions y Vercel mostrados por el desarrollador.
 
 Se distingue entre **implementación**, **verificación local**, **integración con servicios reales** y **verificación en Production**. Las actividades no ejecutadas no se presentan como completadas.
 
-## 2. Registro cronológico
+## 2. Registro por etapas
 
-### Entrada 01 — 05/11/2026 | T00–T03: preparación y base técnica
+### Entrada 01 — T00–T03: preparación y base técnica
 
 **Actividad:** creación de la documentación inicial, configuración del proyecto React con TypeScript y Vite, diseño responsive con Tailwind CSS, navegación y preparación de Firebase.
 
@@ -22,7 +22,7 @@ Se distingue entre **implementación**, **verificación local**, **integración 
 
 **Alcance:** las tareas iniciales sin evidencia explícita permanecen diferenciadas en el seguimiento histórico.
 
-### Entrada 02 — 06/11/2026 | T04: autenticación y roles
+### Entrada 02 — T04: autenticación y roles
 
 **Actividad:** implementación de registro, inicio y cierre de sesión, autenticación con Google, persistencia y protección de rutas por roles.
 
@@ -30,7 +30,7 @@ Se distingue entre **implementación**, **verificación local**, **integración 
 
 **Evidencia:** implementación y pruebas documentadas durante T04. El registro de usuarios se comprobó en etapas anteriores; no se repitió específicamente en el recorrido principal de Production de T14.
 
-### Entrada 03 — 10/11/2026 | T05–T06: catálogo y carrito
+### Entrada 03 — T05–T06: catálogo y carrito
 
 **Actividad:** catálogo de 60 productos, clasificación por categorías, búsqueda, filtros, favoritos, paginación y carrito con gestión de cantidades.
 
@@ -38,7 +38,7 @@ Se distingue entre **implementación**, **verificación local**, **integración 
 
 **Evidencia:** seguimiento funcional de T05, commit `51244e6` y pruebas registradas durante el desarrollo.
 
-### Entrada 04 — 10–11/11/2026 | T07: checkout y transacciones
+### Entrada 04 — T07: checkout y transacciones
 
 **Actividad:** endpoints protegidos, validación de solicitudes, creación transaccional de órdenes, control de stock, idempotencia e integración con React.
 
@@ -48,7 +48,7 @@ Se distingue entre **implementación**, **verificación local**, **integración 
 
 **Límite:** estos resultados correspondían al entorno de desarrollo, no todavía a Production.
 
-### Entrada 05 — 11/11/2026 | T08–T09: historial y S3 privado
+### Entrada 05 — T08–T09: historial y S3 privado
 
 **Actividad:** historial de órdenes por Customer, reglas de lectura por propietario y preparación de la infraestructura AWS S3.
 
@@ -58,17 +58,17 @@ Se distingue entre **implementación**, **verificación local**, **integración 
 
 **Límite:** la prueba STS de T09 verificó identidad, no operaciones reales PUT, GET o DELETE. Dichas operaciones se probaron después.
 
-### Entrada 06 — 17–20/11/2026 | T10: administración e imágenes
+### Entrada 06 — T10: administración e imágenes
 
 **Actividad:** panel administrativo, CRUD de productos, reglas de autorización, subida de imágenes y endpoints S3 para PUT, GET y DELETE.
 
 **Decisiones:** mantener separación entre Firestore (documentos) y S3 (objetos); almacenar `imageKey` en Firestore; impedir la eliminación administrativa de objetos referenciados por productos.
 
-**Evidencia:** pruebas automatizadas del panel y los servicios, controles de permisos en emuladores, integración real AWS/Firebase documentada el 20/11/2026 y verificación responsive.
+**Evidencia:** pruebas automatizadas del panel y los servicios, controles de permisos en emuladores, integración real AWS/Firebase documentada en T10 y verificación responsive.
 
 **Criterio de conservación:** borrar un producto no elimina automáticamente su imagen de S3. Esta retención es intencional y requiere limpieza posterior controlada si la imagen deja de utilizarse.
 
-### Entrada 07 — 20–21/11/2026 | T11: administración de órdenes
+### Entrada 07 — T11: administración de órdenes
 
 **Actividad:** consulta y filtrado de pedidos, autorización administrativa y cambio controlado del estado de las órdenes.
 
@@ -78,7 +78,7 @@ Se distingue entre **implementación**, **verificación local**, **integración 
 
 **Límite:** esta modificación de estado se verificó antes del despliegue público, no durante el recorrido principal de T14 en Production.
 
-### Entrada 08 — 24/11/2026 | T12–T13: calidad e integración continua
+### Entrada 08 — T12–T13: calidad e integración continua
 
 **Actividad:** ampliación de pruebas, controles de tipos, análisis de dependencias, build e implementación de GitHub Actions.
 
@@ -88,7 +88,7 @@ Se distingue entre **implementación**, **verificación local**, **integración 
 
 **Límite:** un workflow exitoso no equivale a probar AWS S3, Firebase real o Vercel Production.
 
-### Entrada 09 — 27/11/2026 | T14: despliegue y verificación pública
+### Entrada 09 — T14: despliegue y verificación pública
 
 **Actividad:** comprobación de los recorridos principales de Customer y Admin, checkout simulado con Firestore real, operaciones S3 y limpieza de registros temporales.
 
@@ -96,13 +96,13 @@ Se distingue entre **implementación**, **verificación local**, **integración 
 
 **Limitaciones declaradas:** registro no repetido en Production; no se ejecutó una prueba de cambio de estado de orden allí; no se inspeccionaron independientemente las firmas HTTP GET.
 
-### Entrada 10 — 27/11/2026 | T15: README profesional y bitácoras
+### Entrada 10 — T15: README profesional y bitácoras
 
 **Actividad:** sustitución de la plantilla genérica de Vite por documentación académica y técnica. Se publicó `README.md` mediante el commit `b38c49f`, con GitHub Actions #13 en estado `Success`: 41 archivos de prueba aprobados, 659 pruebas aprobadas y 39 omitidas.
 
 **Decisión documental:** conservar `docs/PROJECT.md` y `docs/TASKS.md` como antecedentes técnicos e incorporar la documentación narrativa en `docs/bitacoras/`, con enlaces de ida y vuelta desde el README principal.
 
-**Estado:** la propuesta de organización de las bitácoras se presenta para revisión; su incorporación efectiva al repositorio se verificará en Git antes de considerarla publicada.
+**Estado:** la documentación y las bitácoras fueron publicadas en `main` mediante el commit `586b56a`. GitHub Actions #14 finalizó en estado `Success`, con 41 archivos de prueba aprobados, 659 pruebas aprobadas y 39 omitidas.
 
 ## 3. Síntesis de resultados
 

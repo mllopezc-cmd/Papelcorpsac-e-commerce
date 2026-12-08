@@ -28,8 +28,9 @@
 | Bitácoras académicas | [Índice de bitácoras](docs/bitacoras/README.md) |
 | Bitácora de desarrollo | [Consultar documento](docs/bitacoras/bitacora-desarrollo.md) |
 | Bitácora de uso de IA | [Consultar documento](docs/bitacoras/bitacora-ia.md) |
+| Evidencias de interacción con IA | [Índice de evidencias textuales y visuales](docs/bitacoras/evidencias/README.md) |
 
-**Estado documentado:** recorridos funcionales principales verificados en Production el 27 de noviembre de 2026. La CI #13 del commit `b38c49f` finalizó satisfactoriamente. La fecha y los resultados corresponden a esa evidencia, no a una supervisión en tiempo real.
+**Estado documentado:** recorridos funcionales principales verificados en Production el 27 de noviembre de 2026. La CI #14 del commit `586b56a` finalizó satisfactoriamente. La fecha y los resultados corresponden a esa evidencia, no a una supervisión en tiempo real.
 
 ---
 
@@ -150,7 +151,17 @@ Papelcorpsac-e-commerce/
 │   └── bitacoras/       # Documentación académica independiente
 │       ├── README.md
 │       ├── bitacora-desarrollo.md
-│       └── bitacora-ia.md
+│       ├── bitacora-ia.md
+│       └── evidencias/     # Extractos, captura original y recreaciones de IA
+│           ├── README.md
+│           ├── copilot-extractos.md
+│           ├── copilot-t05-limpiar-filtros.png
+│           ├── e01-t05-limpiar-filtros.png
+│           ├── e02-t05-seguridad-seeder.png
+│           ├── e04-t05-inventario.png
+│           ├── e05-t071-vercel-health.png
+│           ├── e07-t072-id-token.png
+│           └── e08-t072-error-500.png
 ├── public/              # Recursos estáticos
 ├── scripts/             # Utilidades
 ├── server/              # Lógica protegida del backend
@@ -247,17 +258,17 @@ npm run build
 
 Las pruebas que necesitan Firebase Emulator Suite se configuran y ejecutan por separado; no deben confundirse con la suite general ni con pruebas en Production.
 
-### Ejecución documentada: GitHub Actions #13
+### Ejecución documentada: GitHub Actions #14
 
 | Indicador | Resultado |
 |---|---|
-| Commit | `b38c49f` |
+| Commit | `586b56a` |
 | Estado del workflow | **Success** |
 | Archivos de pruebas aprobados | 41 |
 | Pruebas aprobadas | 659 |
 | Pruebas omitidas | 39 |
 | Pruebas fallidas reportadas | 0 |
-| Duración total | 49 segundos |
+| Duración total | 47 segundos |
 
 **Interpretación:** las 39 pruebas omitidas no son fallos, pero tampoco cuentan como ejecutadas y aprobadas. Esta ejecución confirma los controles del workflow, no todas las integraciones externas en Production.
 
@@ -294,7 +305,7 @@ Durante T14 se realizaron recorridos manuales sobre [https://papelcorpsac.vercel
 - **URL pública:** [https://papelcorpsac.vercel.app/](https://papelcorpsac.vercel.app/).
 - **CI:** [GitHub Actions](https://github.com/mllopezc-cmd/Papelcorpsac-e-commerce/actions).
 
-En el cierre de T14 se confirmó un despliegue Vercel con estado **Ready** para el commit documental `1a2b4b4`. Posteriormente, el commit `b38c49f`, que incorpora el README académico, superó CI #13. No se equiparan estos dos controles ni se presupone un nuevo estado de Vercel sin su verificación.
+En el cierre de T14 se confirmó un despliegue Vercel con estado **Ready** para el commit documental `1a2b4b4`. Posteriormente, el commit `586b56a`, que incorpora el README revisado y las bitácoras, superó CI #14. No se equiparan estos dos controles ni se presupone un nuevo estado de Vercel sin su verificación.
 
 ## 14. Limitaciones y mejoras futuras
 
@@ -302,24 +313,42 @@ En el cierre de T14 se confirmó un despliegue Vercel con estado **Ready** para 
 - Los productos y pedidos utilizados en las pruebas tienen finalidad demostrativa.
 - Persisten oportunidades de optimización de rendimiento móvil y estabilidad visual, identificadas mediante Lighthouse.
 - La verificación de seguridad combina pruebas automatizadas, emuladores y recorridos manuales; no equivale a una auditoría externa completa.
-- La consigna original menciona React 18 y la implementación utiliza React 19; corresponde validar la diferencia con el docente.
+- **Versión de React:** la consigna especifica React 18; durante la configuración inicial se instalaron las versiones utilizadas en el desarrollo y se adoptó **React 19** como decisión del desarrollador, conservándola durante las verificaciones. Esta diferencia se declara expresamente; su aceptación académica corresponde al docente.
 - La limpieza automática de imágenes S3 al eliminar productos no está implementada deliberadamente.
 
-## 15. Bitácora de uso de IA — resumen
+## 15. Bitácora de uso de IA — evidencias y aprendizaje
 
-La asistencia con IA se utilizó para analizar opciones, revisar implementaciones, proponer pruebas y estructurar la documentación. Las configuraciones sensibles y las verificaciones finales fueron realizadas o autorizadas por el desarrollador.
+Durante T05 y T07 se utilizó **GitHub Copilot** para proponer cambios delimitados, efectuar revisiones de solo lectura, analizar seguridad y orientar pruebas. **ChatGPT** proporcionó apoyo complementario en planificación, contraste de requisitos, decisiones técnicas y documentación. El desarrollador conservó la responsabilidad de autorizar cambios, valorar si aportaban valor y ejecutar o comunicar las verificaciones.
 
-Se incluyen entradas resumidas y verificables; el desarrollo completo, las decisiones y las limitaciones se conservan en la [bitácora de IA](docs/bitacoras/bitacora-ia.md). Las consultas se describen por tema y **no se presentan como transcripciones textuales**.
+La consigna requiere **al menos cinco entradas en el README con evidencia auténtica, aprendizaje y decisión**. A continuación se incluyen **seis** ejemplos de prompts originales, con enlaces directos a las respuestas de Copilot y su análisis ampliado. Los fragmentos entre comillas proceden literalmente de las transcripciones aportadas; el aprendizaje y las decisiones son síntesis del proceso y la reflexión del desarrollador.
 
-| Fecha | Etapa | Consulta o trabajo asistido | Decisión / aprendizaje técnico |
+| Caso | Pregunta o instrucción auténtica a Copilot | Aprendizaje | Decisión humana y evidencia |
 |---|---|---|---|
-| 05/11/2026 | T02 | Estructura de interfaz, navegación y estilo corporativo | Reutilizar componentes y adoptar un diseño responsive consistente |
-| 10–11/11/2026 | T07 | Validación y consistencia del checkout | Centralizar validaciones, usar transacciones e idempotencia |
-| 17/11/2026 | T10.3 | CRUD administrativo y reglas de Firestore | No confiar la autorización solamente a la interfaz |
-| 18–20/11/2026 | T10.4 | URLs prefirmadas y operaciones S3 | Mantener el bucket privado y separar PUT, GET y DELETE protegidos |
-| 20–21/11/2026 | T11 | Órdenes administrativas y pruebas de permisos | Validar el rol Admin y preservar el historial de Customer |
-| 24/11/2026 | T12–T13 | Pruebas, cobertura y CI | Distinguir controles automatizados de integraciones externas |
-| 27/11/2026 | T14–T15 | Verificación pública y documentación | Sustentar afirmaciones con evidencia y diferenciar los entornos |
+| **E01 · T05** | «Implementa exclusivamente la mejora autorizada del catálogo: incorporar un botón «Limpiar filtros».» | Reutilizar estados y comprobar accesibilidad antes de añadir abstracciones. | Limitar el cambio a `CatalogPage.tsx` y revisar después su presentación. [Prompt y respuesta](docs/bitacoras/evidencias/copilot-extractos.md#e01-t05-limpiar-filtros). |
+| **E02 · T05** | «Realiza una revisión estrictamente de solo lectura del mecanismo de carga de los doce productos demostrativos en Firestore.» | Auditar riesgos antes de ejecutar operaciones administrativas. | Conservar el bloqueo del seeder y corregir la validación del proyecto. [Prompt y dictamen](docs/bitacoras/evidencias/copilot-extractos.md#e02-t05-seguridad-del-seeder). |
+| **E04 · T05** | «Sin embargo, detecté un problema en `toProduct`.» | Las propuestas de IA deben revisarse para no perder atributos como `stock`. | Autorizar solo cambios de tipos y conversión necesarios. [Corrección documentada](docs/bitacoras/evidencias/copilot-extractos.md#e04-t05-modelo-48-productos). |
+| **E05 · T07.1** | «Revisar la primera intervención de T07: integración mínima de Vercel Serverless Functions.» | Verificar primero infraestructura, luego operaciones sensibles. | Mantener un endpoint de diagnóstico separado del checkout. [Auditoría](docs/bitacoras/evidencias/copilot-extractos.md#e05-t071-servidor-vercel). |
+| **E07 · T07.2-B** | «Analizar cómo integrar Firebase Admin SDK en las funciones Vercel para verificar de manera confiable Firebase ID tokens, sin implementar todavía autenticación ni operaciones de checkout.» | Diferenciar identidad verificada de permisos y estado de React. | Exigir tokens validados en servidor y UID derivado de Firebase Admin. [Planificación](docs/bitacoras/evidencias/copilot-extractos.md#e07-t072b-verificacion-id-token). |
+| **E08 · T07.2-B** | «Sin embargo, respondió `401` al recibir un token válido generado por Firebase Authentication Emulator.» | Los tests unitarios no reemplazan las pruebas de integración; no asumir causas de un HTTP 500. | Corregir solo el formato del token de emulador y seguir diagnosticando sin relajar Production. [Incidencia y seguimiento](docs/bitacoras/evidencias/copilot-extractos.md#e08-t072b-diagnostico-401-500). |
+
+### Evidencias visuales complementarias
+
+Las seis láminas siguientes presentan, de forma editorial, fragmentos identificados de las conversaciones originales con GitHub Copilot. **Son recreaciones documentales, no capturas originales de Copilot ni pruebas de ejecución del código.** Cada una señala la interacción y su lectura académica; para el contenido textual y su contexto deben consultarse los [extractos de las conversaciones](docs/bitacoras/evidencias/copilot-extractos.md). La [captura original de la interacción T05](docs/bitacoras/evidencias/copilot-t05-limpiar-filtros.png) se conserva por separado.
+
+| Caso | Interacción documentada | Evidencia visual |
+|---|---|---|
+| E01 · T05 | Catálogo: botón «Limpiar filtros» | [Ver lámina E01](docs/bitacoras/evidencias/e01-t05-limpiar-filtros.png) |
+| E02 · T05 | Auditoría de seguridad del seeder | [Ver lámina E02](docs/bitacoras/evidencias/e02-t05-seguridad-seeder.png) |
+| E04 · T05 | Conservación de `stock` y `sourceUrl` | [Ver lámina E04](docs/bitacoras/evidencias/e04-t05-inventario.png) |
+| E05 · T07.1 | Auditoría del endpoint serverless de salud | [Ver lámina E05](docs/bitacoras/evidencias/e05-t071-vercel-health.png) |
+| E07 · T07.2 | Verificación confiable de identidad | [Ver lámina E07](docs/bitacoras/evidencias/e07-t072-id-token.png) |
+| E08 · T07.2 | Diagnóstico progresivo de HTTP 500 | [Ver lámina E08](docs/bitacoras/evidencias/e08-t072-error-500.png) |
+
+Todas las imágenes, los extractos textuales y su índice están organizados **directamente en [`docs/bitacoras/evidencias/`](docs/bitacoras/evidencias/README.md)**, sin subcarpetas adicionales.
+
+**Reflexión del desarrollador.** La asistencia de IA no reemplazó el criterio profesional: antes de aceptar una propuesta se evaluó su necesidad, alcance, compatibilidad y posible **sobreingeniería**. Ante bloqueos técnicos se revisaron las hipótesis y se retomó una implementación simple, didáctica y verificable, manteniendo la responsabilidad de las decisiones y pruebas en el desarrollador.
+
+La [bitácora de IA](docs/bitacoras/bitacora-ia.md) desarrolla **nueve casos originales**, incluyendo publicación controlada de productos, aislamiento con Authentication Emulator y auditoría de dependencias. Los [extractos de conversaciones](docs/bitacoras/evidencias/copilot-extractos.md) distinguen las instrucciones originales de las respuestas del agente. No se atribuyen a Copilot pruebas o despliegues que únicamente fueron reportados por el desarrollador.
 
 ## 16. Documentación y navegación
 
@@ -329,7 +358,9 @@ Se incluyen entradas resumidas y verificables; el desarrollo completo, las decis
 | [TASKS.md](docs/TASKS.md) | Seguimiento de tareas y criterios de aceptación |
 | [Índice de bitácoras](docs/bitacoras/README.md) | Punto de acceso a los registros académicos |
 | [Bitácora de desarrollo](docs/bitacoras/bitacora-desarrollo.md) | Hitos, verificaciones y decisiones por etapa |
-| [Bitácora de uso de IA](docs/bitacoras/bitacora-ia.md) | Consultas, criterios técnicos, decisiones y aprendizajes |
+| [Bitácora de uso de IA](docs/bitacoras/bitacora-ia.md) | Nueve interacciones documentadas, decisiones y aprendizajes |
+| [Extractos auténticos de Copilot](docs/bitacoras/evidencias/copilot-extractos.md) | Prompts y respuestas originales seleccionados, con referencia de origen |
+| [Índice de evidencias de IA](docs/bitacoras/evidencias/README.md) | Acceso a la captura original, los extractos y las seis recreaciones documentales |
 
 Cada bitácora dispone de enlaces de retorno a su índice y a este README principal. Así se facilita la navegación sin mezclar documentación académica con los módulos de la aplicación.
 
@@ -347,4 +378,4 @@ Esta documentación corresponde a un proyecto académico y no presenta su checko
 
 ---
 
-[Volver al inicio del README](#papelcorpsac--sistema-de-comercio-electrónico) · [Consultar las bitácoras](docs/bitacoras/README.md) · [Abrir Production](https://papelcorpsac.vercel.app/)
+[Volver al inicio del README](#papelcorpsac--sistema-de-comercio-electrónico) · [Consultar las bitácoras](docs/bitacoras/README.md) · [Explorar evidencias de IA](docs/bitacoras/evidencias/README.md) · [Abrir Production](https://papelcorpsac.vercel.app/)
