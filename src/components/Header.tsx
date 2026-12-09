@@ -1,6 +1,7 @@
 import { NavLink } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 import { useCart } from "../hooks/useCart";
+import { useFavorites } from "../hooks/useFavorites";
 
 const navigationLinkClass = ({ isActive }: { isActive: boolean }) =>
   `rounded-sm px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-text ${
@@ -13,6 +14,34 @@ type HeaderProps = {
   theme: "light" | "dark";
   onToggleTheme: () => void;
 };
+
+function FavoritesNavLink() {
+  const { favorites, loading } = useFavorites();
+
+  const favoriteCount = loading ? 0 : favorites.length;
+  const showCount = !loading && favoriteCount > 0;
+
+  const accessibleName = showCount
+    ? `Favoritos, ${favoriteCount} ${
+        favoriteCount === 1 ? "producto" : "productos"
+      }`
+    : "Favoritos";
+
+  return (
+    <NavLink
+      to="/favoritos"
+      className={navigationLinkClass}
+      aria-label={accessibleName}
+    >
+      Favoritos
+      {showCount && (
+        <span aria-hidden="true" className="ml-1 text-gold-text">
+          ({favoriteCount})
+        </span>
+      )}
+    </NavLink>
+  );
+}
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
   const { user, profile, loading } = useAuth();
@@ -68,12 +97,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
 
           {showCustomerLinks && (
             <>
-              <NavLink
-                to="/favoritos"
-                className={navigationLinkClass}
-              >
-                Favoritos
-              </NavLink>
+              <FavoritesNavLink key={user?.uid} />
 
               <NavLink
                 to="/mis-ordenes"

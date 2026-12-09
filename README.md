@@ -67,12 +67,22 @@ El propósito es aplicar conocimientos de desarrollo frontend, servicios en la n
 | Cuenta | Registro, inicio y cierre de sesión; acceso con credenciales o Google |
 | Catálogo | Consulta de productos publicados, búsqueda, categorías y paginación |
 | Producto | Detalle, precio, imagen y disponibilidad |
-| Favoritos | Gestión de favoritos para usuarios autenticados |
+| Favoritos | Gestión de favoritos para usuarios autenticados y contador en el encabezado |
 | Carrito | Incorporar o retirar artículos y cambiar cantidades |
 | Checkout | Confirmación de una compra simulada con validación del servidor |
 | Órdenes | Historial y consulta individual de los pedidos propios |
 
 El catálogo es accesible a visitantes; las funciones personales requieren autenticación según el módulo.
+
+### Mejora UX adicional — Contador de favoritos (09/12/2026)
+
+El encabezado muestra **«Favoritos (N)»** a usuarios autenticados con perfil cargado, donde `N` corresponde al número de productos favoritos distintos. Cuando no hay favoritos, el enlace se mantiene visible sin mostrar `(0)`; durante la carga inicial tampoco se presenta un valor anterior. Los visitantes no ven ese acceso.
+
+La implementación reutiliza `useFavorites()` y la suscripción existente de Firestore a `users/{uid}/favorites`. El componente `FavoritesNavLink`, incorporado en `src/components/Header.tsx`, utiliza el UID como clave de montaje para evitar conservar el estado visible de otra cuenta. Los favoritos permanecen almacenados en Firestore tras cerrar sesión: solo se ocultan el acceso y su contador hasta volver a autenticarse. El estado del carrito y el checkout simulado no se modifican; no se ha añadido una pestaña de pago al encabezado.
+
+**Verificación comunicada por el desarrollador (entorno local):** `src/components/Header.test.tsx` registró 12 pruebas aprobadas; la suite general, 666 aprobadas y 39 omitidas; ESLint, TypeScript y build fueron reportados como satisfactorios. Las pruebas del Header utilizan mocks, por lo que no acreditan por sí solas la persistencia entre recargas ni la sincronización real entre pestañas.
+
+**Antes del cierre y publicación de esta mejora:** completar el recorrido real de agregar y quitar favoritos, navegar a `/favoritos`, recargar, abrir una segunda pestaña, cerrar sesión y volver a iniciarla; comprobar también la presentación móvil. En las capturas aportadas, el catálogo muestra dos favoritos mientras una captura posterior de `/favoritos` aparece vacía. Debe confirmarse si hubo una eliminación deliberada entre ambas capturas o si existe una discrepancia funcional. **No se declara aquí que esta mejora esté publicada en Production.**
 
 ### Admin — Administrador
 
@@ -315,6 +325,7 @@ En el cierre de T14 se confirmó un despliegue Vercel con estado **Ready** para 
 - La verificación de seguridad combina pruebas automatizadas, emuladores y recorridos manuales; no equivale a una auditoría externa completa.
 - **Versión de React:** la consigna especifica React 18; durante la configuración inicial se instalaron las versiones utilizadas en el desarrollo y se adoptó **React 19** como decisión del desarrollador, conservándola durante las verificaciones. Esta diferencia se declara expresamente; su aceptación académica corresponde al docente.
 - La limpieza automática de imágenes S3 al eliminar productos no está implementada deliberadamente.
+- **Mejora propuesta, todavía no implementada:** reseñas y calificaciones de productos (1 a 5 estrellas), separadas de la valoración de la experiencia de compra; su diseño y reglas de seguridad se abordarán en una intervención posterior a la verificación del contador de favoritos.
 
 ## 15. Bitácora de uso de IA — evidencias y aprendizaje
 
